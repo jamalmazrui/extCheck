@@ -274,6 +274,7 @@ static class shared {
             new[] { "UnlabeledFormField","Object has no title or name","1.3.1","Error","DOCX","A Word form field has no help text. Screen readers announce only the field type with no indication of what is requested.","Open the field's properties and enter a descriptive label in the Status Bar Help Text or Help Key field." },
             new[] { "UrlAsLinkText","Hyperlink","2.4.4","Error","MD","A Markdown link uses a raw URL as its display text. Screen readers read the URL character by character.","Replace the URL display text with a description of the link destination." },
             new[] { "VisualContentWithoutNotes","Missing alternative text","1.1.1","Error","PPTX","A slide has images or charts without alt text and no speaker notes, making it entirely inaccessible.","Add alt text to each image and chart, and add speaker notes describing the key visual content." },
+            new[] { "YamlFrontMatterUnclosed","Missing document properties","2.4.2","Error","MD","The YAML front matter block starting with --- on line 1 has no closing --- or ... line, so Pandoc does not read it as front matter.","Add a closing --- or ... line right after the last YAML field, before the document body begins." },
         };
 
         var sb = new StringBuilder();

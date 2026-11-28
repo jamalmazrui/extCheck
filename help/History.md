@@ -5,6 +5,11 @@ author: "Jamal Mazrui"
 
 # extCheck History
 
+## 28 November 2026 -- Front matter left open is named for what it is
+
+- **A Markdown file whose front matter is never closed gets its own finding.** A file starting with --- and no closing --- or ... was told it had no front matter, and to add some, though the block was there. It now reports YamlFrontMatterUnclosed, an error under WCAG 2.4.2, which says to add the closing line, and the block's fields are no longer read as the document's title or language. From a pull request by accesswatch, for the GLOW Accessibility Toolkit; the rule is in the Homer kit's Markdown check, so every Homer app reports it.
+- **This needs HomerDev 1.310.0.**
+
 ## 22 November 2026 -- Every box decided before the last page
 
 - **The installer checks what is installed before its last page,** in alphabetical order, while the progress bar still shows, so each box already says Install, Update or Reinstall when the page appears.

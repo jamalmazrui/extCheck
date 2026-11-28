@@ -196,6 +196,10 @@
 <li><a href="#extcheck-history" id="toc-extcheck-history">extCheck
 History</a>
 <ul>
+<li><a
+href="#november-2026-front-matter-left-open-is-named-for-what-it-is"
+id="toc-november-2026-front-matter-left-open-is-named-for-what-it-is">28
+November 2026 – Front matter left open is named for what it is</a></li>
 <li><a href="#november-2026-every-box-decided-before-the-last-page"
 id="toc-november-2026-every-box-decided-before-the-last-page">22
 November 2026 – Every box decided before the last page</a></li>
@@ -253,6 +257,19 @@ id="toc-version-2.1.0-september-2026">Version 2.1.0 (September
 </nav>
 <main>
 <h1 id="extcheck-history">extCheck History</h1>
+<h2 id="november-2026-front-matter-left-open-is-named-for-what-it-is">28
+November 2026 – Front matter left open is named for what it is</h2>
+<ul>
+<li><strong>A Markdown file whose front matter is never closed gets its
+own finding.</strong> A file starting with — and no closing — or … was
+told it had no front matter, and to add some, though the block was
+there. It now reports YamlFrontMatterUnclosed, an error under WCAG
+2.4.2, which says to add the closing line, and the block’s fields are no
+longer read as the document’s title or language. From a pull request by
+accesswatch, for the GLOW Accessibility Toolkit; the rule is in the
+Homer kit’s Markdown check, so every Homer app reports it.</li>
+<li><strong>This needs HomerDev 1.310.0.</strong></li>
+</ul>
 <h2 id="november-2026-every-box-decided-before-the-last-page">22
 November 2026 – Every box decided before the last page</h2>
 <ul>
