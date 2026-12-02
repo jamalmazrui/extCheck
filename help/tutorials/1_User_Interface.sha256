@@ -1,2 +1,4 @@
 edb0cfd755390515df7bf63d236d669537e463a4a727a569b37090f27670a68a
 quotes safe
+walk 08bf33e1fed1f245bef05d5db84a690c80e178d0756e26c510c9b5add0e45eb6
+voices reader=0.7;narrator=0.8;narratorPitch=-2;message=2;menu=0;keyboard=0;sapiReader=5;sapiNarrator=4;espeak=240;readerEngine=phonon:Russell@1.30
