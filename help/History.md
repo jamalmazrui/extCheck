@@ -5,6 +5,11 @@ author: "Jamal Mazrui"
 
 # extCheck History
 
+## 8 December 2026 -- Every default with one switch, and the version said at launch
+
+- **Setup takes /defaults.** Run extCheck_setup.exe /defaults and it does what pressing Enter on every screen would: it installs, runs each finish-page box that is ticked by default, launches extCheck and logs the Results box. Add /verysilent to see no screens at all, or /nolaunch to install without starting extCheck.
+- **extCheck says whether it is the latest version.** A few seconds after it opens, it says "F11 to elevate" when a newer release is on the web, and "Latest version" when it is the newest. Offline, it says nothing. The build now needs HomerDev 1.420.0, which has both.
+
 ## 28 November 2026 -- Front matter left open is named for what it is
 
 - **A Markdown file whose front matter is never closed gets its own finding.** A file starting with --- and no closing --- or ... was told it had no front matter, and to add some, though the block was there. It now reports YamlFrontMatterUnclosed, an error under WCAG 2.4.2, which says to add the closing line, and the block's fields are no longer read as the document's title or language. From a pull request by accesswatch, for the GLOW Accessibility Toolkit; the rule is in the Homer kit's Markdown check, so every Homer app reports it.
