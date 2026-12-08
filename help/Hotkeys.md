@@ -23,7 +23,7 @@ Commands in alphabetical order.
 - **Open extCheck**, Alt+Control+X -- Open the extCheck dialog from anywhere in Windows, with its desktop shortcut.
 - **Output directory**, Alt+O -- Type where each report is written, named after its file; blank means the current folder.
 - **Report via extCheck**, Shift+F10, then X -- Check a file from its context menu in File Explorer.
-- **Source paths**, Alt+S -- Type the files, folders or wildcard patterns such as *.docx to check, separated by spaces; a folder means every supported file in it.
+- **Source paths**, Alt+S -- Type the files, folders or wildcard patterns such as *.docx to check, separated by semicolons or new lines, typed as they are, no quotes needed; a folder means every supported file in it.
 - **Use configuration**, Alt+U -- Load the saved settings at startup, and save them when you press OK.
 - **View output directory**, Alt+V -- Open the output directory in File Explorer when the run is done.
 - **What This Does**, Shift+F1 -- Say what the control with focus does.
@@ -44,7 +44,7 @@ Keys in order of how many are pressed together, then alphabetically.
 - **Alt+F** -- Force replacements: Do the work again for a source whose result is already there, replacing the old result once the new one is complete.
 - **Alt+H** -- Help: List each field with its tip, the dialog keys, where the logs are kept, and the version check.
 - **Alt+O** -- Output directory: Type where each report is written, named after its file; blank means the current folder.
-- **Alt+S** -- Source paths: Type the files, folders or wildcard patterns such as *.docx to check, separated by spaces; a folder means every supported file in it.
+- **Alt+S** -- Source paths: Type the files, folders or wildcard patterns such as *.docx to check, separated by semicolons or new lines, typed as they are, no quotes needed; a folder means every supported file in it.
 - **Alt+U** -- Use configuration: Load the saved settings at startup, and save them when you press OK.
 - **Alt+V** -- View output directory: Open the output directory in File Explorer when the run is done.
 - **Control+Enter** -- OK: Start the check: Control+Enter from any control, Enter from any but a button.

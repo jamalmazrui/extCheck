@@ -1805,7 +1805,7 @@ public static class guiDialog
                 TextBox tbSource = oLaunch.addSourceBand(
                     string.IsNullOrWhiteSpace(sSource) ? defaultSourceForGui() : sSource,
                     "One or more files, folders or wildcard patterns such as *.docx, " +
-                    "separated by spaces. A folder means every supported file in it.",
+                    "separated by semicolons or new lines, typed as they are, no quotes needed. A folder means every supported file in it.",
                     "");
                 TextBox tbOut = oLaunch.addOutputBand(sOutputDir ?? "",
                     "Where each report is written, named after its file. Blank means the current folder.",
@@ -1998,86 +1998,13 @@ static class program {
     }
 
     // ---- Argument splitter for source field ----
-    // Re-parses a space-separated string of file paths, honoring
-    // double-quoted segments. Used by configManager.loadInto and by
-    // the dialog's OK-path.
+    // Used by configManager.loadInto and by the dialog's OK-path.
     public static List<string> splitSourceField(string sField)
     {
-        // Friendlier parsing rules:
-        //   1. Trim the input.
-        //   2. Strip a single layer of surrounding double quotes.
-        //   3. Test the entire (unquoted) trimmed field as a single spec
-        //      (existing file, existing directory, or wildcard pattern
-        //      that matches at least one file). If usable, return it
-        //      as one token.
-        //   4. Otherwise fall back to space-tokenization, honoring
-        //      "..." segments so the user can mix paths-with-spaces
-        //      and ones without.
-        // The user only needs to use quotes when supplying multiple
-        // specs and at least one contains a space. For a single path,
-        // no quotes are needed -- the entire trimmed input is tested
-        // as one spec.
-        var lsResult = new List<string>();
-        if (string.IsNullOrWhiteSpace(sField)) return lsResult;
-        string sTrimmed = sField.Trim();
-        string sUnquoted = sTrimmed;
-        if (sUnquoted.Length >= 2 && sUnquoted[0] == '"' && sUnquoted[sUnquoted.Length - 1] == '"')
-            sUnquoted = sUnquoted.Substring(1, sUnquoted.Length - 2).Trim();
-
-        // Test the full unquoted field as a single spec first.
-        if (isUsableSingleSpec(sUnquoted)) {
-            lsResult.Add(sUnquoted);
-            return lsResult;
-        }
-
-        // Fall back: tokenize on whitespace, honoring quoted segments.
-        var sb = new StringBuilder();
-        bool bInQuotes = false;
-        foreach (char c in sTrimmed) {
-            if (c == '"') {
-                bInQuotes = !bInQuotes;
-                continue;
-            }
-            if (c == ' ' && !bInQuotes) {
-                if (sb.Length > 0) {
-                    lsResult.Add(sb.ToString());
-                    sb.Clear();
-                }
-                continue;
-            }
-            sb.Append(c);
-        }
-        if (sb.Length > 0) lsResult.Add(sb.ToString());
-        return lsResult;
-    }
-
-    /// <summary>
-    /// Return true if sSpec, taken whole, is a usable file specification
-    /// (existing file, existing directory, or wildcard pattern that
-    /// matches at least one file). Used by splitSourceField to decide
-    /// whether the entire trimmed field is one path that happens to
-    /// contain spaces, vs multiple space-separated paths.
-    /// </summary>
-    private static bool isUsableSingleSpec(string sSpec)
-    {
-        if (string.IsNullOrEmpty(sSpec)) return false;
-        try {
-            if (File.Exists(sSpec)) return true;
-            if (Directory.Exists(sSpec)) return true;
-            // Wildcard? Try to enumerate.
-            if (sSpec.IndexOfAny(new[] { '*', '?' }) >= 0) {
-                string sDir = Path.GetDirectoryName(sSpec);
-                if (string.IsNullOrEmpty(sDir)) sDir = Directory.GetCurrentDirectory();
-                string sPattern = Path.GetFileName(sSpec);
-                if (Directory.Exists(sDir) && !string.IsNullOrEmpty(sPattern)) {
-                    try {
-                        string[] aMatched = Directory.GetFiles(sDir, sPattern);
-                        if (aMatched != null && aMatched.Length > 0) return true;
-                    } catch { }
-                }
-            }
-        } catch { }
-        return false;
+        // THE KIT'S RULES (kit 1.422.0, 8 December 2026): sources separated by new lines or semicolons, typed verbatim
+        // with no quotes needed, an older space-separated box still read, each @list replaced by its lines. Homer's
+        // Sources class in Paths.cs holds them for every launch app.
+        return Homer.Sources.items(sField);
     }
 
     // ---- Resolve filespecs (with wildcards) to a flat file list. ----
@@ -2349,8 +2276,7 @@ Examples:
 
         // Phase 5: in GUI mode, show the parameter dialog. Cancel = exit.
         if (bGuiMode) {
-            string sSource = string.Join(" ",
-                lsFileArgs.ConvertAll(s => s.Contains(" ") ? "\"" + s + "\"" : s));
+            string sSource = Homer.Sources.join(lsFileArgs);
             string sOut = sOutputDir;
             bool bForceLocal = bForce;
             bool bView = bViewOutput;
@@ -2395,7 +2321,7 @@ Examples:
         lsParams.Add(new KeyValuePair<string, string>("Source",
             lsFileArgs.Count == 0
                 ? "(none)"
-                : string.Join(" ", lsFileArgs.ConvertAll(s => s.Contains(" ") ? "\"" + s + "\"" : s))));
+                : Homer.Sources.join(lsFileArgs)));
         lsParams.Add(new KeyValuePair<string, string>("Output directory", sResolvedOutDir));
         lsParams.Add(new KeyValuePair<string, string>("Force replacements", bForce.ToString().ToLowerInvariant()));
         lsParams.Add(new KeyValuePair<string, string>("View output",        bViewOutput.ToString().ToLowerInvariant()));

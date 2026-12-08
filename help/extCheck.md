@@ -48,7 +48,7 @@ The program itself is in the `exec` folder of the installation, and this guide, 
 
 In the dialog, press **F11**. extCheck asks GitHub whether a newer version exists. If one does, Yes is the default: press Enter and the new setup program is downloaded and started. If you already have the newest version, No is the default. If the check fails, for example with no internet connection, a message says so.
 
-To take every default without answering any questions, run setup from a command prompt with `/defaults`: extCheck_setup.exe /defaults. It does what pressing Enter on every screen would, then starts extCheck. Add `/verysilent` to see no screens at all, or `/nolaunch` to install without starting extCheck.
+To take every default without answering any questions, run setup from a command prompt with `/default`: extCheck_setup.exe /default. Setup starts itself again with no questions, shows only its progress and a Results box, then starts extCheck. The switch may be spelled default, defaults or d, with a slash, a hyphen or nothing before it, in any case. Add `/verysilent` to see no screens at all, or `/nolaunch` to install without starting extCheck.
 
 ---
 
@@ -64,7 +64,7 @@ Launch `extCheck` from any of these:
 
 The dialog is the one every Homer launch app shows, in rows called bands that read left to right. Tab moves through its controls in this order. Each label has an underlined letter that you can press with **Alt** to jump straight to that control:
 
-- **Source paths** [S] — a file path, a folder path, a wildcard pattern (such as `*.docx`), or several of these separated by spaces. A folder on its own means every supported file in it, the same as `<dir>\*.*`, so you need not add the wildcard. One path with spaces in it needs no quotes: when the whole field names a file or folder that exists, extCheck takes it as one path. You need quotes only when you give several, and one of them has a space.
+- **Source paths** [S] — a file, a folder, a wildcard pattern such as `*.docx`, or several of these. A folder on its own means every supported file in it, the same as `<dir>\*.*`, so you need not add the wildcard. Separate several with semicolons, or put one to a line. Type each as it is: a path with spaces needs no quotes, though quotes still work. An older list separated by spaces still works when every word is a source on its own. Start a line with @ to name a text file that lists sources, one to a line.
 - **Browse local source** [B] — pick a single source from a file picker
 - **Output directory** [O] — where the output is written. Blank means the current working directory.
 - **Choose output directory** [C] — pick the output directory from a folder picker

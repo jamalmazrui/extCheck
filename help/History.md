@@ -5,6 +5,10 @@ author: "Jamal Mazrui"
 
 # extCheck History
 
+## 8 December 2026, late morning -- Sources typed as they are
+
+- **Source paths reads the same way in every Homer launch app.** Separate several sources with semicolons, or put one to a line, and type each as it is: a path with spaces needs no quotes, though quotes still work. A list separated by spaces, as older versions saved it, still works when every word is a source. A folder means its files, @ and a file names a list of sources, one to a line, and Browse local source writes its picks separated by semicolons.
+
 ## 8 December 2026 -- Every default with one switch, and the version said at launch
 
 - **Setup takes /defaults.** Run extCheck_setup.exe /defaults and it does what pressing Enter on every screen would: it installs, runs each finish-page box that is ticked by default, launches extCheck and logs the Results box. Add /verysilent to see no screens at all, or /nolaunch to install without starting extCheck.
